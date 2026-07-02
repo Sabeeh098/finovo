@@ -1,34 +1,9 @@
-import { motion } from 'framer-motion'
-import { Linkedin, Twitter, Facebook, Instagram, ArrowUpRight } from 'lucide-react'
-
-const footerLinks = {
-  services: [
-    { label: 'Audit & Assurance', href: '#services' },
-    { label: 'Tax Planning', href: '#services' },
-    { label: 'Corporate Advisory', href: '#services' },
-    { label: 'Financial Advisory', href: '#services' },
-    { label: 'Business Setup', href: '#services' },
-  ],
-  company: [
-    { label: 'About Us', href: '#about' },
-    { label: 'Industries', href: '#industries' },
-    { label: 'Our Process', href: '#process' },
-    { label: 'Careers', href: '#' },
-    { label: 'Contact', href: '#contact' },
-  ],
-  support: [
-    { label: 'Privacy Policy', href: '#' },
-    { label: 'Terms of Service', href: '#' },
-    { label: 'Cookie Policy', href: '#' },
-    { label: 'FAQ', href: '#' },
-  ],
-}
-
-const socialLinks = [
-  { icon: Linkedin, href: '#' },
-  { icon: Twitter, href: '#' },
-  { icon: Facebook, href: '#' },
-  { icon: Instagram, href: '#' },
+const footerLinks = [
+  { label: 'Services', href: '#services' },
+  { label: 'Industries', href: '#industries' },
+  { label: 'About', href: '#about' },
+  { label: 'Process', href: '#process' },
+  { label: 'Contact', href: '#contact' },
 ]
 
 export default function Footer() {
@@ -38,79 +13,27 @@ export default function Footer() {
   }
 
   return (
-    <footer className="relative bg-navy-900 border-t border-navy-800">
-      {/* Top gradient line */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold-500/30 to-transparent" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 lg:pt-20 pb-8">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8 mb-12 lg:mb-16">
-          {/* Brand Column */}
-          <div className="sm:col-span-2 lg:col-span-2">
-            <div className="flex items-center gap-3 mb-4">
-              <img
-                src="/logo.png"
-                alt="Finova Logo"
-                className="h-10 w-auto object-contain"
-              />
-            </div>
-            <p className="text-navy-400 text-sm leading-relaxed mb-6 max-w-sm">
-              Bridging financial excellence across the UAE and India. Your
-              trusted partner for audit, tax, and advisory services.
-            </p>
-            <div className="flex items-center gap-3">
-              {socialLinks.map((social) => {
-                const Icon = social.icon
-                return (
-                  <a
-                    key={social.href}
-                    href={social.href}
-                    className="flex items-center justify-center w-10 h-10 rounded-xl bg-navy-800 border border-navy-700 text-navy-400 hover:text-gold-500 hover:border-gold-400/30 hover:bg-navy-700 transition-all duration-300"
-                  >
-                    <Icon className="w-4 h-4" />
-                  </a>
-                )
-              })}
-            </div>
+    <footer className="border-t border-navy-100 bg-cream-50">
+      <div className="container-custom py-10">
+        <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
+          <div>
+            <img src="/logo.png" alt="FINOVA" className="h-12 w-auto object-contain" />
+            <p className="mt-4 max-w-xl text-sm leading-7 text-navy-600">Accounting, audit, tax, and advisory services for businesses across the UAE and India.</p>
           </div>
-
-          {/* Links Columns */}
-          {Object.entries(footerLinks).map(([key, links]) => (
-            <div key={key}>
-              <h4 className="text-xs font-bold uppercase tracking-widest text-navy-50 mb-4">
-                {key}
-              </h4>
-              <ul className="space-y-3">
-                {links.map((link) => (
-                  <li key={link.label}>
-                    <a
-                      href={link.href}
-                      onClick={(e) => {
-                        if (link.href.startsWith('#')) {
-                          e.preventDefault()
-                          scrollTo(link.href)
-                        }
-                      }}
-                      className="flex items-center gap-1 text-sm text-navy-400 hover:text-gold-500 transition-colors duration-200"
-                    >
-                      {link.label}
-                      <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          <nav aria-label="Footer navigation" className="flex flex-wrap gap-3">
+            {footerLinks.map((link) => (
+              <a key={link.label} href={link.href} onClick={(e) => { e.preventDefault(); scrollTo(link.href) }} className="rounded-md px-3 py-2 text-sm font-bold text-navy-700 transition hover:bg-navy-50 hover:text-gold-700">
+                {link.label}
+              </a>
+            ))}
+          </nav>
         </div>
-
-        {/* Bottom Bar */}
-        <div className="pt-8 border-t border-navy-800 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-navy-400">
-            &copy; {new Date().getFullYear()} Finova Financial Innovation. All
-            rights reserved.
-          </p>
-          <p className="text-xs text-navy-500">
-            Dubai · Mumbai · Abu Dhabi
-          </p>
+        <div className="mt-8 flex flex-col gap-2 border-t border-navy-100 pt-6 text-xs font-semibold text-navy-500 sm:flex-row sm:items-center sm:justify-between">
+          <p>(c) {new Date().getFullYear()} FINOVA Financial Innovation. All rights reserved.</p>
+          <div className="flex gap-4">
+            <a href="/privacy" className="hover:text-navy-950">Privacy</a>
+            <a href="/terms" className="hover:text-navy-950">Terms</a>
+          </div>
         </div>
       </div>
     </footer>

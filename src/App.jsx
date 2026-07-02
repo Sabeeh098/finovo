@@ -13,7 +13,10 @@ import WhatsAppButton from './components/WhatsAppButton'
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-navy-900">
+    <div className="min-h-screen bg-cream-100 text-navy-950">
+      <a href="#hero" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-navy-950 focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-cream-50">
+        Skip to content
+      </a>
       <Navbar />
       <Hero />
       <Trust />
