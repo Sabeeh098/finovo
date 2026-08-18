@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import Reveal from './Reveal'
 
 const reasons = [
   ['Experienced and qualified professionals', 'Our team brings strong technical expertise and practical experience to deliver reliable financial solutions.'],
@@ -12,19 +13,32 @@ export default function WhyChooseUs() {
   return (
     <section className="section-padding bg-white">
       <div className="container-custom">
-        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
-          <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}>
-            <p className="eyebrow">Why FINOVA</p>
-            <h2 className="section-title">A firm built for clarity, deadlines, and better decisions.</h2>
+        <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
+          <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="lg:sticky lg:top-32">
+            <Reveal className="section-title" text="A firm built for clarity, deadlines, and better decisions." />
             <p className="section-copy">We pair compliance discipline with advisory judgment, so the numbers do more than close a file.</p>
           </motion.div>
-          <div className="grid gap-4">
+          <div className="divide-y divide-navy-100 border-t border-navy-100">
             {reasons.map(([title, description], index) => (
-            <motion.article key={title} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.45, delay: index * 0.05 }} className="group rounded-2xl border border-navy-100 bg-cream-50 p-6 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-soft">
-                <div className="mb-5 grid h-10 w-10 place-items-center rounded-xl bg-navy-950 font-mono text-sm font-semibold text-cream-50 transition group-hover:bg-gold-600">{String(index + 1).padStart(2, '0')}</div>
-                <h3 className="text-lg font-extrabold text-navy-950">{title}</h3>
-                <p className="mt-2 text-sm leading-7 text-navy-600">{description}</p>
-              </motion.article>
+              <motion.div
+                key={title}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.45, delay: index * 0.05, ease: [0.16, 1, 0.3, 1] }}
+                className="group relative -mx-5 grid gap-2 rounded-2xl px-5 py-7 transition-colors duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-cream-50 sm:grid-cols-[240px_1fr] sm:gap-8"
+              >
+                <span className="pointer-events-none absolute left-0 top-1/2 h-0 w-[3px] -translate-y-1/2 rounded-full bg-gold-500 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:h-12" />
+                <span className="pointer-events-none absolute right-5 top-7 font-mono text-xs font-semibold tracking-[0.16em] text-navy-300 opacity-0 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:opacity-100 sm:right-6">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <h3 className="text-base font-extrabold leading-6 text-navy-950 transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-x-2">
+                  {title}
+                </h3>
+                <p className="max-w-2xl text-sm leading-7 text-navy-600 transition-colors duration-500 group-hover:text-navy-800">
+                  {description}
+                </p>
+              </motion.div>
             ))}
           </div>
         </div>

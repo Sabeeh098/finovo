@@ -1,11 +1,34 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
+import { Instagram, Mail, MapPin, Phone } from 'lucide-react'
+import Reveal from './Reveal'
 
-const contactInfo = [
-  { label: 'Email', value: 'hello@finova.com', href: 'mailto:hello@finova.com' },
-  { label: 'Phone', value: '+971 4 123 4567', href: 'tel:+97141234567' },
-  { label: 'Dubai office', value: 'Sheikh Zayed Road, Dubai, UAE' },
-  { label: 'Mumbai office', value: 'BKC, Mumbai, Maharashtra, India' },
+const contactRows = [
+  {
+    icon: Phone,
+    label: 'Call us',
+    values: [
+      { text: '+971 54 446 9401', tag: 'UAE', href: 'tel:+971544469401' },
+      { text: '+91 99461 87811', tag: 'India', href: 'tel:+919946187811' },
+    ],
+  },
+  {
+    icon: Mail,
+    label: 'Email',
+    values: [{ text: 'finovafinancialinnovation@gmail.com', href: 'mailto:finovafinancialinnovation@gmail.com' }],
+  },
+  {
+    icon: Instagram,
+    label: 'Instagram',
+    values: [
+      {
+        text: 'finova__financial_innovation',
+        href: 'https://www.instagram.com/finova__financial_innovation',
+        external: true,
+      },
+    ],
+  },
+  { icon: MapPin, label: 'Our presence', values: [{ text: 'UAE | India' }] },
 ]
 
 export default function Contact() {
@@ -32,18 +55,50 @@ export default function Contact() {
         <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
           <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}>
             <p className="mb-4 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-gold-300">Contact</p>
-            <h2 className="text-3xl font-extrabold leading-tight tracking-normal text-cream-50 sm:text-4xl lg:text-5xl">Speak with a FINOVA advisor.</h2>
+            <Reveal className="text-3xl font-extrabold leading-tight tracking-normal text-cream-50 sm:text-4xl lg:text-5xl" text="Speak with a FINOVA advisor." />
             <p className="mt-5 max-w-xl text-base leading-7 text-navy-200 sm:text-lg">Tell us what you need reviewed. We will respond with the right next step for audit, tax, accounting, or advisory support.</p>
-            <div className="mt-10 grid gap-4">
-              {contactInfo.map((info) => {
-                const item = (
-                  <div className="rounded-xl border border-white/10 bg-white/5 p-5">
-                    <p className="text-xs font-bold uppercase tracking-[0.12em] text-gold-300">{info.label}</p>
-                    <p className="mt-2 text-sm font-semibold text-cream-50">{info.value}</p>
+            <div className="mt-10 divide-y divide-white/10 border-t border-white/10">
+              {contactRows.map((row) => (
+                <div key={row.label} className="flex gap-4 py-5">
+                  <span className="mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/10 bg-white/[0.06] text-gold-300 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]">
+                    <row.icon size={16} strokeWidth={1.75} />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-gold-300">
+                      {row.label}
+                    </p>
+                    <div className="mt-2 flex flex-wrap items-center gap-x-7 gap-y-2">
+                      {row.values.map((value) => {
+                        const body = (
+                          <>
+                            <span className="break-words">{value.text}</span>
+                            {value.tag && (
+                              <span className="ml-2 rounded-full border border-white/15 px-2 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-navy-300">
+                                {value.tag}
+                              </span>
+                            )}
+                          </>
+                        )
+
+                        return value.href ? (
+                          <a
+                            key={value.text}
+                            href={value.href}
+                            {...(value.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                            className="focus-ring inline-flex items-center rounded text-sm font-semibold text-cream-50 transition-colors duration-300 hover:text-gold-300"
+                          >
+                            {body}
+                          </a>
+                        ) : (
+                          <span key={value.text} className="inline-flex items-center text-sm font-semibold text-cream-50">
+                            {body}
+                          </span>
+                        )
+                      })}
+                    </div>
                   </div>
-                )
-                return info.href ? <a key={info.label} href={info.href} className="block transition hover:-translate-y-0.5">{item}</a> : <div key={info.label}>{item}</div>
-              })}
+                </div>
+              ))}
             </div>
           </motion.div>
           <motion.form initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.06 }} onSubmit={handleSubmit} noValidate className="rounded-2xl bg-cream-50 p-6 text-navy-950 shadow-lift ring-1 ring-white/10 lg:p-8">

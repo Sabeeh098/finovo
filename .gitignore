@@ -27,3 +27,6 @@ npm-debug.log*
 
 # Agent artifacts
 .agents/
+
+# Local agent config
+.claude/

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion'
+import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from 'framer-motion'
 import { Mail, Menu, Phone, X } from 'lucide-react'
 
 const navItems = [
@@ -15,7 +15,9 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const [activeSection, setActiveSection] = useState('hero')
-  const { scrollY } = useScroll()
+  const { scrollY, scrollYProgress } = useScroll()
+  // page-read indicator: spring-smoothed so it glides instead of tracking wheel jitter
+  const readProgress = useSpring(scrollYProgress, { stiffness: 120, damping: 28, restDelta: 0.001 })
 
   const updateActiveSection = (scrolled) => {
     const sections = navItems
@@ -73,16 +75,20 @@ export default function Navbar() {
       >
         <div className="container-custom flex h-9 items-center justify-between text-xs font-semibold tracking-wide">
           <div className="flex items-center gap-6">
-            <a href="mailto:hello@finova.com" className="focus-ring flex items-center gap-2 rounded text-navy-200 transition hover:text-gold-300">
+            <a href="mailto:finovafinancialinnovation@gmail.com" className="focus-ring flex items-center gap-2 rounded text-navy-200 transition hover:text-gold-300">
               <Mail size={13} strokeWidth={2.25} />
-              hello@finova.com
+              finovafinancialinnovation@gmail.com
             </a>
-            <a href="tel:+97141234567" className="focus-ring flex items-center gap-2 rounded text-navy-200 transition hover:text-gold-300">
+            <a href="tel:+971544469401" className="focus-ring flex items-center gap-2 rounded text-navy-200 transition hover:text-gold-300">
               <Phone size={13} strokeWidth={2.25} />
-              +971 4 123 4567
+              +971 54 446 9401
+            </a>
+            <a href="tel:+919946187811" className="focus-ring hidden items-center gap-2 rounded text-navy-200 transition hover:text-gold-300 xl:flex">
+              <Phone size={13} strokeWidth={2.25} />
+              +91 99461 87811
             </a>
           </div>
-          <p className="text-navy-300">Dubai, UAE &middot; Mumbai, India</p>
+          <p className="text-navy-300">UAE | India</p>
         </div>
       </div>
 
@@ -162,6 +168,12 @@ export default function Navbar() {
         </div>
       </motion.nav>
 
+      <motion.div
+        style={{ scaleX: readProgress }}
+        className="h-[2px] origin-left bg-gold-500"
+        aria-hidden="true"
+      />
+
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -195,13 +207,17 @@ export default function Navbar() {
               })}
 
               <div className="mt-2 flex flex-col gap-2 border-t border-navy-100 pt-3">
-                <a href="mailto:hello@finova.com" className="focus-ring flex items-center gap-2 rounded px-4 py-1 text-sm font-semibold text-navy-600">
-                  <Mail size={14} strokeWidth={2.25} />
-                  hello@finova.com
+                <a href="mailto:finovafinancialinnovation@gmail.com" className="focus-ring flex items-center gap-2 break-all rounded px-4 py-1 text-sm font-semibold text-navy-600">
+                  <Mail size={14} strokeWidth={2.25} className="shrink-0" />
+                  finovafinancialinnovation@gmail.com
                 </a>
-                <a href="tel:+97141234567" className="focus-ring flex items-center gap-2 rounded px-4 py-1 text-sm font-semibold text-navy-600">
+                <a href="tel:+971544469401" className="focus-ring flex items-center gap-2 rounded px-4 py-1 text-sm font-semibold text-navy-600">
                   <Phone size={14} strokeWidth={2.25} />
-                  +971 4 123 4567
+                  +971 54 446 9401
+                </a>
+                <a href="tel:+919946187811" className="focus-ring flex items-center gap-2 rounded px-4 py-1 text-sm font-semibold text-navy-600">
+                  <Phone size={14} strokeWidth={2.25} />
+                  +91 99461 87811
                 </a>
               </div>
 
