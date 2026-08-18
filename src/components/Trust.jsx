@@ -12,7 +12,7 @@ function CountUp({ value, suffix }) {
   const ref = useRef(null)
   const inView = useInView(ref, { once: true, margin: '-60px' })
   const reduce = useReducedMotion()
-  const count = useMotionValue(0)
+  const count = useMotionValue(value)
   const rounded = useTransform(count, (latest) => Math.round(latest).toLocaleString())
 
   useEffect(() => {
@@ -21,6 +21,7 @@ function CountUp({ value, suffix }) {
       count.set(value)
       return
     }
+    count.set(0)
     const controls = animate(count, value, { duration: 1.4, ease: [0.16, 1, 0.3, 1] })
     return () => controls.stop()
   }, [inView, reduce, value, count])
