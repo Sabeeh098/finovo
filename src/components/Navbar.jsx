@@ -11,7 +11,7 @@ const navItems = [
   { label: 'Contact', href: '#contact' },
 ]
 
-export default function Navbar() {
+export default function Navbar({ header }) {
   const [isOpen, setIsOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const [activeSection, setActiveSection] = useState('hero')
@@ -75,20 +75,23 @@ export default function Navbar() {
       >
         <div className="container-custom flex h-9 items-center justify-between text-xs font-semibold tracking-wide">
           <div className="flex items-center gap-6">
-            <a href="mailto:finovafinancialinnovation@gmail.com" className="focus-ring flex items-center gap-2 rounded text-navy-200 transition hover:text-gold-300">
+            <a href={`mailto:${header.email}`} className="focus-ring flex items-center gap-2 rounded text-navy-200 transition hover:text-gold-300">
               <Mail size={13} strokeWidth={2.25} />
-              finovafinancialinnovation@gmail.com
+              {header.email}
             </a>
-            <a href="tel:+971544469401" className="focus-ring flex items-center gap-2 rounded text-navy-200 transition hover:text-gold-300">
+            <a href={`tel:${header.primaryPhone.replace(/[^+0-9]/g, '')}`} className="focus-ring flex items-center gap-2 rounded text-navy-200 transition hover:text-gold-300">
               <Phone size={13} strokeWidth={2.25} />
-              +971 54 446 9401
+              {header.primaryPhone}
             </a>
-            <a href="tel:+919946187811" className="focus-ring hidden items-center gap-2 rounded text-navy-200 transition hover:text-gold-300 xl:flex">
+            <a href={`tel:${header.secondaryPhone.replace(/[^+0-9]/g, '')}`} className="focus-ring hidden items-center gap-2 rounded text-navy-200 transition hover:text-gold-300 xl:flex">
               <Phone size={13} strokeWidth={2.25} />
-              +91 99461 87811
+              {header.secondaryPhone}
             </a>
           </div>
-          <p className="text-navy-300">UAE | India</p>
+          <div className="flex items-center gap-4 text-navy-300">
+            <span>{header.regions}</span>
+            <a href="#admin" className="focus-ring rounded hover:text-gold-300">Admin</a>
+          </div>
         </div>
       </div>
 
@@ -181,7 +184,7 @@ export default function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="overflow-hidden border-b border-navy-100 bg-cream-50 shadow-lift lg:hidden"
+            className="max-h-[calc(100dvh-5rem)] overflow-y-auto border-b border-navy-100 bg-cream-50 shadow-lift lg:hidden"
           >
             <div className="container-custom flex flex-col gap-1 py-3">
               {navItems.map((item) => {
@@ -207,17 +210,21 @@ export default function Navbar() {
               })}
 
               <div className="mt-2 flex flex-col gap-2 border-t border-navy-100 pt-3">
-                <a href="mailto:finovafinancialinnovation@gmail.com" className="focus-ring flex items-center gap-2 break-all rounded px-4 py-1 text-sm font-semibold text-navy-600">
+                <div className="flex items-center justify-between px-4 text-sm text-navy-600">
+                  <span>{header.regions}</span>
+                  <a href="#admin" className="focus-ring rounded font-semibold">Admin</a>
+                </div>
+                <a href={`mailto:${header.email}`} className="focus-ring flex items-center gap-2 break-all rounded px-4 py-1 text-sm font-semibold text-navy-600">
                   <Mail size={14} strokeWidth={2.25} className="shrink-0" />
-                  finovafinancialinnovation@gmail.com
+                  {header.email}
                 </a>
-                <a href="tel:+971544469401" className="focus-ring flex items-center gap-2 rounded px-4 py-1 text-sm font-semibold text-navy-600">
+                <a href={`tel:${header.primaryPhone.replace(/[^+0-9]/g, '')}`} className="focus-ring flex items-center gap-2 rounded px-4 py-1 text-sm font-semibold text-navy-600">
                   <Phone size={14} strokeWidth={2.25} />
-                  +971 54 446 9401
+                  {header.primaryPhone}
                 </a>
-                <a href="tel:+919946187811" className="focus-ring flex items-center gap-2 rounded px-4 py-1 text-sm font-semibold text-navy-600">
+                <a href={`tel:${header.secondaryPhone.replace(/[^+0-9]/g, '')}`} className="focus-ring flex items-center gap-2 rounded px-4 py-1 text-sm font-semibold text-navy-600">
                   <Phone size={14} strokeWidth={2.25} />
-                  +91 99461 87811
+                  {header.secondaryPhone}
                 </a>
               </div>
 
