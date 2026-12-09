@@ -17,9 +17,9 @@ const calendar = [
 ]
 
 const lines = [
-  { text: 'Accounting,', tone: 'text-brand-paper' },
-  { text: 'audit & tax.', tone: 'text-brand-paper' },
-  { text: 'Filed on time.', tone: 'text-brand-green' },
+  { text: 'Accounting, audit,', tone: 'text-brand-paper' },
+  { text: 'tax & software', tone: 'text-brand-paper' },
+  { text: 'solutions.', tone: 'text-brand-green' },
 ]
 
 function ComplianceSheet() {
@@ -84,7 +84,7 @@ export default function Hero() {
           Chartered accountants · UAE &amp; India
         </motion.p>
 
-        <h1 className="type-poster mt-8 text-[clamp(52px,11.5vw,172px)]">
+        <h1 className="type-poster mt-8 text-[clamp(44px,9.4vw,148px)]">
           {lines.map((line, index) => (
             <span key={line.text} className="block overflow-hidden pb-[0.04em]">
               <motion.span
@@ -109,15 +109,23 @@ export default function Hero() {
             <p className="max-w-[30rem] text-[19px] leading-[1.6] text-brand-paper/80">
               Accurate financial reporting, compliance and expert advisory to support confident business decisions.
             </p>
-            <div className="mt-10 flex flex-col items-start gap-6 sm:flex-row sm:items-center">
+            <div className="mt-10 flex flex-col items-start gap-7">
               <a href="#contact" className="focus-ring btn-block group">
                 Book a consultation
                 <ArrowDownRight size={18} strokeWidth={2} className="transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
               </a>
-              <a href="tel:+971544469401" className="focus-ring group inline-flex items-center gap-3 text-[15px] text-brand-paper">
-                <Phone size={16} strokeWidth={1.75} className="text-brand-green" />
-                <span className="border-b border-brand-paper/30 pb-0.5 tabular-nums transition-colors duration-200 group-hover:border-brand-green">+971 54 446 9401</span>
-              </a>
+              <div className="flex flex-wrap gap-x-8 gap-y-3">
+                {[
+                  { label: '+971 54 446 9401', href: 'tel:+971544469401', region: 'UAE' },
+                  { label: '+91 99461 87811', href: 'tel:+919946187811', region: 'India' },
+                ].map((phone) => (
+                  <a key={phone.href} href={phone.href} className="focus-ring group inline-flex items-center gap-3 text-[15px] text-brand-paper">
+                    <Phone size={16} strokeWidth={1.75} className="text-brand-green" />
+                    <span className="border-b border-brand-paper/30 whitespace-nowrap pb-0.5 tabular-nums transition-colors duration-200 group-hover:border-brand-green">{phone.label}</span>
+                    <span className="kicker text-[10px] text-brand-paper/55">{phone.region}</span>
+                  </a>
+                ))}
+              </div>
             </div>
           </motion.div>
 
