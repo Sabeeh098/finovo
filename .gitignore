@@ -30,3 +30,6 @@ npm-debug.log*
 
 # Local agent config
 .claude/
+
+# Prerender scratch build
+dist-server/

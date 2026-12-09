@@ -1,121 +1,87 @@
-import { Instagram, Mail, MapPin, Phone } from 'lucide-react'
+import { APPS_PATH, POS_PATH } from '../routes'
 
-const footerLinks = [
-  { label: 'Services', href: '#services' },
-  { label: 'Industries', href: '#industries' },
-  { label: 'About', href: '#about' },
-  { label: 'Process', href: '#process' },
-  { label: 'Contact', href: '#contact' },
+const serviceLinks = [
+  { label: 'Accounting & reporting', href: '/#services' },
+  { label: 'Audit & assurance', href: '/#services' },
+  { label: 'UAE tax', href: '/#services' },
+  { label: 'POS software UAE', href: POS_PATH },
+  { label: 'Mobile app development', href: APPS_PATH },
 ]
 
-const contactRows = [
-  {
-    icon: Phone,
-    values: [
-      { text: '+971 54 446 9401', tag: 'UAE', href: 'tel:+971544469401' },
-      { text: '+91 99461 87811', tag: 'India', href: 'tel:+919946187811' },
-    ],
-  },
-  {
-    icon: Mail,
-    values: [{ text: 'finovafinancialinnovation@gmail.com', href: 'mailto:finovafinancialinnovation@gmail.com' }],
-  },
-  {
-    icon: Instagram,
-    values: [
-      {
-        text: 'finova__financial_innovation',
-        href: 'https://www.instagram.com/finova__financial_innovation',
-        external: true,
-      },
-    ],
-  },
-  { icon: MapPin, values: [{ text: 'UAE | India' }] },
+const firmLinks = [
+  { label: 'About', href: '/#about' },
+  { label: 'Industries', href: '/#industries' },
+  { label: 'Process', href: '/#process' },
+  { label: 'Contact', href: '/#contact' },
 ]
+
+const offices = [
+  { region: 'United Arab Emirates', phone: '+971 54 446 9401', href: 'tel:+971544469401' },
+  { region: 'India', phone: '+91 99461 87811', href: 'tel:+919946187811' },
+]
+
+function LinkList({ title, links }) {
+  return (
+    <nav aria-label={title}>
+      <p className="kicker text-brand-green">{title}</p>
+      <ul className="mt-5 grid gap-2.5 text-[15px]">
+        {links.map((link) => (
+          <li key={link.label}>
+            <a href={link.href} className="focus-ring rounded text-brand-paper/80 transition-colors duration-150 hover:text-brand-paper">
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}
 
 export default function Footer() {
-  const scrollTo = (href) => {
-    const el = document.querySelector(href)
-    if (el) el.scrollIntoView({ behavior: 'smooth' })
-  }
-
   return (
-    <footer className="border-t border-navy-100 bg-cream-50">
-      <div className="container-custom py-12">
-        <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr_auto]">
+    <footer className="bg-brand-deep text-brand-paper">
+      <div className="container-custom pb-10 pt-20">
+        <div className="grid gap-14 lg:grid-cols-[4fr_3fr_2fr_2fr]">
           <div>
-            <img src="/logo.png" alt="FINOVA" className="h-12 w-auto object-contain" />
-            <p className="mt-4 max-w-md text-sm leading-7 text-navy-600">
-              Accounting, audit, tax, and advisory services for businesses across the UAE and India.
+            <div className="inline-flex rounded-xl bg-brand-paper px-5 py-3.5">
+              <img src="/logo.png" alt="FINOVA Financial Innovation" className="h-11 w-auto object-contain mix-blend-multiply" />
+            </div>
+            <p className="mt-6 max-w-[24rem] text-[16px] leading-[1.65] text-brand-paper/70">
+              Accounting, audit, tax and advisory for businesses across the UAE and India.
             </p>
+            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
+              <a href="mailto:finovafinancialinnovation@gmail.com" className="focus-ring break-all rounded text-brand-paper/80 transition-colors duration-150 hover:text-brand-paper">
+                finovafinancialinnovation@gmail.com
+              </a>
+              <a href="https://www.instagram.com/finova__financial_innovation" target="_blank" rel="noopener noreferrer" className="focus-ring rounded text-brand-paper/80 transition-colors duration-150 hover:text-brand-paper">
+                Instagram
+              </a>
+            </div>
           </div>
 
           <div>
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-600">
-              Connect with FINOVA
-            </p>
-            <ul className="mt-5 grid gap-4">
-              {contactRows.map((row, index) => (
-                <li key={index} className="flex items-center gap-3">
-                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-navy-100 bg-white text-navy-700">
-                    <row.icon size={14} strokeWidth={1.75} />
-                  </span>
-                  <div className="flex flex-wrap items-center gap-x-6 gap-y-1.5">
-                    {row.values.map((value) => {
-                      const body = (
-                        <>
-                          <span className="break-words">{value.text}</span>
-                          {value.tag && (
-                            <span className="ml-1.5 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-navy-400">
-                              {value.tag}
-                            </span>
-                          )}
-                        </>
-                      )
-
-                      return value.href ? (
-                        <a
-                          key={value.text}
-                          href={value.href}
-                          {...(value.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                          className="focus-ring inline-flex items-center rounded text-sm font-semibold text-navy-700 transition-colors duration-300 hover:text-gold-700"
-                        >
-                          {body}
-                        </a>
-                      ) : (
-                        <span key={value.text} className="inline-flex items-center text-sm font-semibold text-navy-700">
-                          {body}
-                        </span>
-                      )
-                    })}
-                  </div>
+            <p className="kicker text-brand-green">Offices</p>
+            <ul className="mt-5 grid gap-5">
+              {offices.map((office) => (
+                <li key={office.region} className="border-t border-brand-paper/15 pt-4">
+                  <p className="text-[15px] font-semibold">{office.region}</p>
+                  <a href={office.href} className="focus-ring mt-1 inline-block rounded text-[15px] tabular-nums text-brand-paper/70 transition-colors duration-150 hover:text-brand-paper">
+                    {office.phone}
+                  </a>
                 </li>
               ))}
             </ul>
           </div>
 
-          <nav aria-label="Footer navigation" className="flex flex-wrap gap-2 lg:flex-col lg:gap-1">
-            {footerLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                onClick={(e) => {
-                  e.preventDefault()
-                  scrollTo(link.href)
-                }}
-                className="focus-ring rounded-md px-3 py-2 text-sm font-bold text-navy-700 transition hover:bg-white hover:text-gold-700"
-              >
-                {link.label}
-              </a>
-            ))}
-          </nav>
+          <LinkList title="Services" links={serviceLinks} />
+          <LinkList title="The firm" links={firmLinks} />
         </div>
 
-        <div className="mt-10 flex flex-col gap-2 border-t border-navy-100 pt-6 text-xs font-semibold text-navy-500 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-16 flex flex-col gap-3 border-t border-brand-paper/15 pt-6 text-[13px] text-brand-paper/55 sm:flex-row sm:items-center sm:justify-between">
           <p>&copy; {new Date().getFullYear()} FINOVA Financial Innovation. All rights reserved.</p>
-          <div className="flex gap-4">
-            <a href="/privacy" className="hover:text-navy-950">Privacy</a>
-            <a href="/terms" className="hover:text-navy-950">Terms</a>
+          <div className="flex gap-6">
+            <a href="/privacy" className="transition-colors duration-150 hover:text-brand-paper">Privacy</a>
+            <a href="/terms" className="transition-colors duration-150 hover:text-brand-paper">Terms</a>
           </div>
         </div>
       </div>

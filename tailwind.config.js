@@ -4,6 +4,42 @@ export default {
   theme: {
     extend: {
       colors: {
+        // Bold brand blocks, from the logo
+        brand: {
+          navy: '#0e2341',
+          deep: '#091a31',
+          blue: '#1c62b0',
+          green: '#5cae3e',
+          greenInk: '#2f7a34',
+          paper: '#f3efe6',
+          bone: '#e9e3d6',
+          studio: '#072b55',
+        },
+        // Working-paper palette: warm paper, navy ink, one green from the logo
+        paper: {
+          DEFAULT: '#f7f4ee',
+          card: '#fdfbf7',
+          sheet: '#fffdf9',
+          raised: '#efe9df',
+        },
+        ink: {
+          DEFAULT: '#12243a',
+          soft: '#4a586a',
+          muted: '#636e7d',
+          night: '#0c1a2b',
+        },
+        night: {
+          text: '#eee9df',
+          soft: '#b0b8c3',
+          muted: '#8c97a5',
+          raised: '#132538',
+        },
+        leaf: {
+          DEFAULT: '#2f7a34',
+          dark: '#26652a',
+          light: '#8ccc7e',
+        },
+        // Older palette, still used by the header editor
         navy: {
           50: '#eef6fb',
           100: '#dbecf6',
@@ -39,13 +75,18 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['Manrope', 'system-ui', 'sans-serif'],
-        serif: ['Manrope', 'system-ui', 'sans-serif'],
-        mono: ['IBM Plex Mono', 'ui-monospace', 'monospace'],
+        sans: ['"Hanken Grotesk"', 'system-ui', 'sans-serif'],
+        display: ['Archivo', 'system-ui', 'sans-serif'],
+        serif: ['Newsreader', 'Georgia', 'serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
       },
       boxShadow: {
-        soft: '0 14px 40px rgba(12, 19, 36, 0.08)',
-        lift: '0 24px 70px rgba(12, 19, 36, 0.14)',
+        soft: '0 1px 2px rgba(18, 36, 58, 0.05)',
+        sheet: '0 1px 2px rgba(18, 36, 58, 0.04), 0 12px 32px rgba(18, 36, 58, 0.08)',
+        lift: '0 8px 24px rgba(18, 36, 58, 0.08)',
+      },
+      transitionTimingFunction: {
+        out: 'cubic-bezier(0.22, 1, 0.36, 1)',
       },
     },
   },

@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -7,58 +5,77 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 72px;
+    overflow-x: clip;
   }
 
   body {
     margin: 0;
-    overflow-x: hidden;
-    background:
-      radial-gradient(circle at 16% 8%, rgba(72, 156, 61, 0.10), transparent 28rem),
-      radial-gradient(circle at 86% 18%, rgba(33, 93, 140, 0.10), transparent 30rem),
-      #fffefa;
-    color: #102a43;
-    font-family: Manrope, system-ui, sans-serif;
+    overflow-x: clip;
+    background: #f3efe6;
+    color: #0e2341;
+    font-family: 'Hanken Grotesk', system-ui, sans-serif;
+    font-size: 16px;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   ::selection {
-    background: rgba(201, 154, 53, 0.28);
-    color: #0c1324;
+    background: #5cae3e;
+    color: #0e2341;
   }
 }
 
 @layer components {
   .container-custom {
-    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-[1360px] px-6 lg:px-10;
   }
 
   .section-padding {
-    @apply py-24 lg:py-32;
+    @apply py-24 lg:py-36;
   }
 
-  .section-title {
-    @apply text-3xl font-extrabold leading-tight tracking-normal text-navy-950 sm:text-4xl lg:text-5xl;
+  /* Archivo squeezed to its narrowest width: the poster voice */
+  .type-poster {
+    font-family: Archivo, system-ui, sans-serif;
+    font-stretch: 72%;
+    font-variation-settings: 'wdth' 72;
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 0.9;
+    letter-spacing: 0;
   }
 
-  .section-copy {
-    @apply mt-4 max-w-2xl text-base leading-7 text-navy-600 sm:text-lg;
+  /* Archivo stretched wide: labels and small headings */
+  .type-wide {
+    font-family: Archivo, system-ui, sans-serif;
+    font-stretch: 125%;
+    font-variation-settings: 'wdth' 125;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
   }
 
-  .eyebrow {
-    @apply mb-4 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-gold-600;
+  .type-outline {
+    color: transparent;
+    -webkit-text-stroke: 2px var(--stroke, #0e2341);
+  }
+
+  .kicker {
+    @apply type-wide text-xs;
+  }
+
+  /* kept for the header editor */
+  .premium-panel {
+    @apply border border-brand-navy/15 bg-white shadow-lift;
   }
 
   .focus-ring {
-    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2 focus-visible:ring-offset-cream-50;
+    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy;
   }
 
-  .premium-panel {
-    @apply rounded-2xl border border-navy-100 bg-white/90 shadow-lift;
-  }
-
-  .soft-panel {
-    @apply rounded-2xl border border-navy-100 bg-cream-50/90 shadow-soft;
+  .btn-block {
+    @apply type-wide inline-flex h-14 items-center justify-center gap-3 bg-brand-green px-7 text-[13px] text-brand-navy transition-[background-color,transform] duration-200 ease-out hover:bg-[#6cc24c] active:translate-y-px;
   }
 }
 

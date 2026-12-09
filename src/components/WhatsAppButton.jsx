@@ -1,6 +1,3 @@
-import { AnimatePresence, motion } from 'framer-motion'
-import { useEffect, useState } from 'react'
-
 const WHATSAPP_URL =
   'https://wa.me/971544469401?text=Hello%20FINOVA%2C%20I%20would%20like%20to%20book%20a%20consultation.'
 
@@ -13,38 +10,15 @@ function WhatsAppGlyph({ className }) {
 }
 
 export default function WhatsAppButton() {
-  const [visible, setVisible] = useState(false)
-
-  useEffect(() => {
-    const timer = setTimeout(() => setVisible(true), 1000)
-    return () => clearTimeout(timer)
-  }, [])
-
   return (
-    <AnimatePresence>
-      {visible && (
-        <motion.a
-          href={WHATSAPP_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          initial={{ opacity: 0, scale: 0.8, y: 12 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.8, y: 12 }}
-          transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-          whileHover={{ y: -3 }}
-          whileTap={{ scale: 0.94 }}
-          className="focus-ring fixed bottom-5 right-5 z-50 grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-lift"
-          aria-label="Chat with FINOVA on WhatsApp"
-        >
-          <motion.span
-            aria-hidden="true"
-            animate={{ scale: [1, 1.45], opacity: [0.45, 0] }}
-            transition={{ duration: 2, repeat: Infinity, ease: 'easeOut' }}
-            className="absolute inset-0 rounded-full bg-[#25D366]"
-          />
-          <WhatsAppGlyph className="relative h-7 w-7" />
-        </motion.a>
-      )}
-    </AnimatePresence>
+    <a
+      href={WHATSAPP_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="focus-ring fixed bottom-5 right-5 z-40 grid h-12 w-12 place-items-center rounded-full bg-[#25D366] text-white shadow-lift transition-transform duration-150 ease-out active:scale-[0.96]"
+      aria-label="Chat with FINOVA on WhatsApp"
+    >
+      <WhatsAppGlyph className="h-6 w-6" />
+    </a>
   )
 }

@@ -1,5 +1,4 @@
-import { motion } from 'framer-motion'
-import Reveal from './Reveal'
+import Tick from './Tick'
 
 const reasons = [
   ['Experienced and qualified professionals', 'Our team brings strong technical expertise and practical experience to deliver reliable financial solutions.'],
@@ -11,37 +10,35 @@ const reasons = [
 
 export default function WhyChooseUs() {
   return (
-    <section className="section-padding bg-white">
-      <div className="container-custom">
-        <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
-          <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="lg:sticky lg:top-32">
-            <Reveal className="section-title" text="A firm built for clarity, deadlines, and better decisions." />
-            <p className="section-copy">We pair compliance discipline with advisory judgment, so the numbers do more than close a file.</p>
-          </motion.div>
-          <div className="divide-y divide-navy-100 border-t border-navy-100">
-            {reasons.map(([title, description], index) => (
-              <motion.div
-                key={title}
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: index * 0.05, ease: [0.16, 1, 0.3, 1] }}
-                className="group relative -mx-5 grid gap-2 rounded-2xl px-5 py-7 transition-colors duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-cream-50 sm:grid-cols-[240px_1fr] sm:gap-8"
-              >
-                <span className="pointer-events-none absolute left-0 top-1/2 h-0 w-[3px] -translate-y-1/2 rounded-full bg-gold-500 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:h-12" />
-                <span className="pointer-events-none absolute right-5 top-7 font-mono text-xs font-semibold tracking-[0.16em] text-navy-300 opacity-0 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:opacity-100 sm:right-6">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <h3 className="text-base font-extrabold leading-6 text-navy-950 transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-x-2">
-                  {title}
-                </h3>
-                <p className="max-w-2xl text-sm leading-7 text-navy-600 transition-colors duration-500 group-hover:text-navy-800">
-                  {description}
-                </p>
-              </motion.div>
-            ))}
-          </div>
+    <section className="relative overflow-hidden bg-brand-navy py-24 text-brand-paper lg:py-36">
+      {/* oversized tick, cropped by the section edge */}
+      <Tick className="pointer-events-none absolute -right-24 -top-20 h-[560px] w-[560px] text-brand-green opacity-[0.12] lg:-right-10" />
+
+      <div className="container-custom relative grid gap-16 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-20">
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <p className="kicker text-brand-green">Why FINOVA</p>
+          <h2 className="mt-6 text-[clamp(36px,3.6vw,52px)] font-semibold leading-[1.05] tracking-[-0.02em]">
+            A firm built for clarity, deadlines, and better decisions.
+          </h2>
+          <p className="mt-6 max-w-[26rem] text-[17px] leading-[1.65] text-brand-paper/70">
+            We pair compliance discipline with advisory judgment, so the numbers do more than close a file.
+          </p>
         </div>
+
+        <ol>
+          {reasons.map(([title, description], index) => (
+            <li key={title} className="group grid grid-cols-[56px_1fr] gap-x-6 border-t border-brand-paper/15 py-8 last:border-b sm:grid-cols-[88px_1fr]">
+              <span className="type-poster row-span-2 text-[56px] leading-none text-brand-paper/20 transition-colors duration-300 group-hover:text-brand-green sm:text-[88px]">
+                {index + 1}
+              </span>
+              <h3 className="flex items-start gap-3 text-[22px] font-semibold leading-tight sm:text-[26px]">
+                <Tick className="mt-1 h-6 w-6 shrink-0 text-brand-green" />
+                {title}
+              </h3>
+              <p className="mt-3 max-w-[36rem] text-[16px] leading-[1.65] text-brand-paper/70">{description}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   )
