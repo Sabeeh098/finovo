@@ -1,3 +1,5 @@
+import TaxDemo from './demos/TaxDemo'
+
 export default function About() {
   return (
     <section id="about" className="section-padding bg-brand-bone text-brand-navy">
@@ -19,16 +21,23 @@ export default function About() {
               <span className="text-brand-blue">services firm.</span>
             </h2>
 
-            <figure className="mt-14 overflow-hidden rounded-2xl bg-brand-navy shadow-[0_30px_60px_-30px_rgba(9,26,49,0.45)]">
-              <img
-                src="/finova-advisory-table.png"
-                alt="An advisory desk with financial reports, a calculator and a laptop, overlooking the Dubai skyline"
-                width="1586"
-                height="992"
-                loading="lazy"
-                className="aspect-[16/7] w-full object-cover object-[50%_40%]"
-              />
-            </figure>
+            <div className="relative mt-14">
+              <figure className="relative overflow-hidden rounded-2xl bg-brand-navy shadow-[0_30px_60px_-30px_rgba(9,26,49,0.45)]">
+                <img
+                  src="/finova-advisory-table.png"
+                  alt="An advisory desk with financial reports, a calculator and a laptop, overlooking the Dubai skyline"
+                  width="1586"
+                  height="992"
+                  loading="lazy"
+                  className="aspect-[16/9] w-full object-cover object-[30%_40%]"
+                />
+                {/* darken the right side so the tax card sits on calm space */}
+                <div aria-hidden="true" className="absolute inset-0 hidden rounded-2xl bg-gradient-to-l from-brand-navy/70 via-brand-navy/20 to-transparent lg:block" />
+              </figure>
+              <div className="relative mx-auto -mt-16 w-[92%] max-w-[380px] lg:absolute lg:right-8 lg:top-1/2 lg:mt-0 lg:w-[360px] lg:-translate-y-1/2">
+                <TaxDemo />
+              </div>
+            </div>
 
             <dl className="mt-12 grid border-t border-brand-navy/25 sm:grid-cols-2">
               <div className="border-brand-navy/25 py-8 sm:border-r sm:pr-10">
