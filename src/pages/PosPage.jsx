@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import { ArrowDownRight, ArrowUpRight, Phone, Plus } from 'lucide-react'
 import Contact from '../components/Contact'
 import Tick from '../components/Tick'
+import PosDemo from '../components/demos/PosDemo'
 import { APPS_PATH, POS_PATH, SITE_URL } from '../routes'
 
 const expo = [0.16, 1, 0.3, 1]
@@ -119,12 +120,6 @@ const schema = {
   ],
 }
 
-const fadeSides = {
-  maskImage: 'linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, #000 85%, transparent)',
-  WebkitMaskImage: 'linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, #000 85%, transparent)',
-  maskComposite: 'intersect',
-  WebkitMaskComposite: 'source-in',
-}
 
 export default function PosPage() {
   return (
@@ -148,7 +143,7 @@ export default function PosPage() {
                 <span className="h-px w-10 bg-brand-green" />
                 FINOVA Innovation
               </p>
-              <h1 className="type-poster mt-6 text-[clamp(56px,7.4vw,120px)]">
+              <h1 className="type-poster mt-6 text-[clamp(52px,6.2vw,96px)]">
                 POS billing software
                 <span className="block text-brand-green">for UAE shops and supermarkets.</span>
               </h1>
@@ -169,18 +164,15 @@ export default function PosPage() {
               </div>
             </div>
 
-            <motion.img
-              src="/brochure/grocery-pos.jpg"
-              alt="Supermarket POS billing screen with groceries in the basket, cash drawer and receipt printer, beside a shopkeeper"
-              width="1600"
-              height="1239"
-              fetchpriority="high"
-              style={fadeSides}
+            <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.2, ease: expo }}
-              className="w-full lg:col-span-6 lg:-mr-16 lg:w-[calc(100%+4rem)]"
-            />
+              className="relative w-full lg:col-span-6 lg:pl-6"
+            >
+              <div aria-hidden="true" className="pointer-events-none absolute inset-[-12%] rounded-full bg-[radial-gradient(closest-side,rgba(92,174,62,0.16),transparent)]" />
+              <div className="relative"><PosDemo /></div>
+            </motion.div>
           </div>
         </div>
       </section>

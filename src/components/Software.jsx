@@ -1,14 +1,15 @@
 import { motion } from 'framer-motion'
 import { ArrowUpRight, Phone } from 'lucide-react'
 import { APPS_PATH, POS_PATH } from '../routes'
+import PosDemo from './demos/PosDemo'
+import AppDemo from './demos/AppDemo'
 
 const spreads = [
   {
     kicker: 'POS billing & ERP',
     title: 'After the sale.',
     link: { href: POS_PATH, label: 'POS billing software' },
-    image: '/brochure/pos-counter.jpg',
-    alt: 'A shopkeeper beside a FINOVA POS terminal, cash drawer and receipt printer',
+    Demo: PosDemo,
     items: [
       ['POS billing', 'Scan items, apply discounts and issue receipts. See what sold when you close the till.'],
       ['Inventory', 'Track stock across branches. Use purchasing and sales records to plan your next order.'],
@@ -19,8 +20,7 @@ const spreads = [
     kicker: 'Custom software & mobile apps',
     title: 'Made to measure.',
     link: { href: APPS_PATH, label: 'Mobile app development' },
-    image: '/brochure/custom-software.jpg',
-    alt: 'A tailor measuring a phone showing a work orders app',
+    Demo: AppDemo,
     items: [
       ['Custom software', 'Turn a paper form or spreadsheet into a tool that follows your own approval process.'],
       ['Mobile app development', 'End to end: we build your app, then publish it and make it live on the App Store and Google Play.'],
@@ -32,29 +32,21 @@ const spreads = [
 
 const expo = [0.16, 1, 0.3, 1]
 
-// soft edges so the brochure renders melt into the section colour
-const fade = 'linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 80%, transparent)'
-const imageMask = {
-  maskImage: fade,
-  WebkitMaskImage: fade,
-  maskComposite: 'intersect',
-  WebkitMaskComposite: 'source-in',
-}
 
 function Spread({ spread, flip }) {
   return (
     <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-0">
-      <motion.img
-        src={spread.image}
-        alt={spread.alt}
-        loading="lazy"
-        style={imageMask}
-        initial={{ opacity: 0, scale: 1.04 }}
-        whileInView={{ opacity: 1, scale: 1 }}
+      <motion.div
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '0px 0px -20% 0px' }}
-        transition={{ duration: 1.1, ease: expo }}
-        className={`w-full lg:col-span-7 ${flip ? 'lg:order-2 lg:-mr-24' : 'lg:-ml-24'}`}
-      />
+        transition={{ duration: 1, ease: expo }}
+        className={`relative w-full lg:col-span-7 ${flip ? 'lg:order-2 lg:pl-8' : 'lg:pr-12'}`}
+      >
+        {/* soft spotlight so the device sits on the section, not in a box */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-[-10%] rounded-full bg-[radial-gradient(closest-side,rgba(92,174,62,0.16),transparent)]" />
+        <div className="relative"><spread.Demo /></div>
+      </motion.div>
 
       <div className={`lg:col-span-5 ${flip ? 'lg:order-1 lg:pr-12' : 'lg:pl-12'}`}>
         <p className="kicker text-brand-green">{spread.kicker}</p>
