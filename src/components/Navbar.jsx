@@ -80,7 +80,7 @@ export default function Navbar({ header, onHome = true }) {
       >
         <div className="container-custom flex h-[72px] items-center justify-between gap-6">
           <a href={onHome ? '#hero' : '/'} onClick={(event) => go(event, onHome ? '#hero' : '/')} className="focus-ring flex shrink-0 items-center rounded-md" aria-label="FINOVA home">
-            <img src="/logo.png" alt="FINOVA Financial Innovation" className="h-11 w-auto object-contain mix-blend-multiply" />
+            <img src="/logo.png" alt="FINOVA Innovation" className="h-11 w-auto object-contain" />
           </a>
 
           <div className="hidden items-center gap-7 xl:flex">

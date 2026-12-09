@@ -43,9 +43,7 @@ export default function Footer() {
       <div className="container-custom pb-10 pt-20">
         <div className="grid gap-14 lg:grid-cols-[4fr_3fr_2fr_2fr]">
           <div>
-            <div className="inline-flex rounded-xl bg-brand-paper px-5 py-3.5">
-              <img src="/logo.png" alt="FINOVA Financial Innovation" className="h-11 w-auto object-contain mix-blend-multiply" />
-            </div>
+            <img src="/logo-white.png" alt="FINOVA Innovation" width="1460" height="350" className="h-12 w-auto object-contain" />
             <p className="mt-6 max-w-[24rem] text-[16px] leading-[1.65] text-brand-paper/70">
               Accounting, audit, tax and advisory for businesses across the UAE and India.
             </p>
