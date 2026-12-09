@@ -1,4 +1,14 @@
 import TaxDemo from './demos/TaxDemo'
+import Tick from './Tick'
+
+const taxServices = [
+  'VAT registration',
+  'VAT return filing',
+  'VAT accounting',
+  'Corporate tax registration',
+  'Corporate tax returns',
+  'VAT record-keeping',
+]
 
 export default function About() {
   return (
@@ -21,21 +31,32 @@ export default function About() {
               <span className="text-brand-blue">services firm.</span>
             </h2>
 
-            <div className="relative mt-14">
-              <figure className="relative overflow-hidden rounded-2xl bg-brand-navy shadow-[0_30px_60px_-30px_rgba(9,26,49,0.45)]">
-                <img
-                  src="/finova-advisory-table.png"
-                  alt="An advisory desk with financial reports, a calculator and a laptop, overlooking the Dubai skyline"
-                  width="1586"
-                  height="992"
-                  loading="lazy"
-                  className="aspect-[16/9] w-full object-cover object-[30%_40%]"
-                />
-                {/* darken the right side so the tax card sits on calm space */}
-                <div aria-hidden="true" className="absolute inset-0 hidden rounded-2xl bg-gradient-to-l from-brand-navy/70 via-brand-navy/20 to-transparent lg:block" />
-              </figure>
-              <div className="relative mx-auto -mt-16 w-[92%] max-w-[380px] lg:absolute lg:right-8 lg:top-1/2 lg:mt-0 lg:w-[360px] lg:-translate-y-1/2">
-                <TaxDemo />
+            <div className="relative mt-14 overflow-hidden rounded-2xl bg-brand-navy px-6 py-10 text-brand-paper shadow-[0_30px_60px_-30px_rgba(9,26,49,0.45)] sm:px-10 lg:py-12">
+              {/* faint ledger rules, as in the hero */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 opacity-[0.07]"
+                style={{ backgroundImage: 'repeating-linear-gradient(to bottom, transparent 0 39px, #f3efe6 39px 40px)' }}
+              />
+              <div className="relative grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-12">
+                <div>
+                  <p className="kicker text-brand-green">UAE tax, handled</p>
+                  <p className="type-poster mt-4 text-[clamp(40px,4.4vw,64px)]">
+                    Prepared, checked
+                    <span className="block text-brand-green">and filed.</span>
+                  </p>
+                  <ul className="mt-8 grid gap-x-8 border-t border-brand-paper/15 sm:grid-cols-2">
+                    {taxServices.map((service) => (
+                      <li key={service} className="flex items-center gap-3 border-b border-brand-paper/15 py-3.5 text-[15px] font-medium">
+                        <Tick className="h-4 w-4 shrink-0 text-brand-green" />
+                        {service}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="mx-auto w-full max-w-[380px]">
+                  <TaxDemo />
+                </div>
               </div>
             </div>
 
